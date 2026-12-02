@@ -1,0 +1,118 @@
+{
+  "id": "kitchen_05_breakfast",
+  "title": "Breakfast",
+  "story": "Breakfast got away from you. A napkin is on a tipped chair that landed on a broken dinner plate. A tea towel landed on a jam jar whose home is a cutting board now on the floor, and a loaf that also lived on the board is beside it. A pan handle rests on a fallen cup. A banana rolled clear. The toaster and kettle are still fine.",
+  "pack": "kitchen",
+  "index": 5,
+  "design_resolution": [1080, 1920],
+  "background": "res://scenes/backgrounds/breakfast.tscn",
+  "props": [
+    { "id": "toaster", "label": "Toaster", "interactive": false, "pose": { "x": 960, "y": 640, "rot_deg": 0, "z": 1 } },
+    { "id": "kettle", "label": "Kettle", "interactive": false, "pose": { "x": 70, "y": 600, "rot_deg": 0, "z": 1 } }
+  ],
+  "pieces": [
+    {
+      "id": "napkin",
+      "name": "Napkin",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 180, "y": 1200, "rot_deg": -10, "z": 5 },
+      "restored": { "x": 400, "y": 620, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 70, "y": 1100, "w": 220, "h": 200 },
+      "rewind_duration_s": 0.55
+    },
+    {
+      "id": "chair",
+      "name": "Chair",
+      "pinned_by": ["napkin"],
+      "requires": [],
+      "wrecked": { "x": 190, "y": 1380, "rot_deg": 78, "z": 3 },
+      "restored": { "x": 150, "y": 1100, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 70, "y": 1260, "w": 240, "h": 240 },
+      "rewind_duration_s": 0.8
+    },
+    {
+      "id": "dinner_plate",
+      "name": "Dinner plate",
+      "pinned_by": ["chair"],
+      "requires": [],
+      "wrecked": { "x": 190, "y": 1540, "rot_deg": -6, "z": 1 },
+      "restored": { "x": 540, "y": 660, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 70, "y": 1430, "w": 240, "h": 220 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "towel",
+      "name": "Tea towel",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 480, "y": 1180, "rot_deg": 16, "z": 5 },
+      "restored": { "x": 900, "y": 500, "rot_deg": 90, "z": 2 },
+      "tap": { "x": 370, "y": 1080, "w": 220, "h": 200 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "cutting_board",
+      "name": "Cutting board",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 460, "y": 1560, "rot_deg": 8, "z": 1 },
+      "restored": { "x": 700, "y": 720, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 330, "y": 1450, "w": 260, "h": 220 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "jam_jar",
+      "name": "Jam jar",
+      "pinned_by": ["towel"],
+      "requires": ["cutting_board"],
+      "wrecked": { "x": 500, "y": 1275, "rot_deg": 80, "z": 3 },
+      "restored": { "x": 640, "y": 650, "rot_deg": 0, "z": 3 },
+      "tap": { "x": 390, "y": 1165, "w": 220, "h": 220 },
+      "rewind_duration_s": 0.75
+    },
+    {
+      "id": "loaf",
+      "name": "Loaf",
+      "pinned_by": [],
+      "requires": ["cutting_board"],
+      "wrecked": { "x": 705, "y": 1280, "rot_deg": -8, "z": 1 },
+      "restored": { "x": 820, "y": 680, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 600, "y": 1180, "w": 210, "h": 200 },
+      "rewind_duration_s": 0.65
+    },
+    {
+      "id": "pan",
+      "name": "Pan",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 940, "y": 1280, "rot_deg": 68, "z": 4 },
+      "restored": { "x": 360, "y": 900, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 830, "y": 1180, "w": 220, "h": 200 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "cup",
+      "name": "Cup",
+      "pinned_by": ["pan"],
+      "requires": [],
+      "wrecked": { "x": 960, "y": 1365, "rot_deg": 80, "z": 1 },
+      "restored": { "x": 240, "y": 640, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 850, "y": 1265, "w": 220, "h": 200 },
+      "rewind_duration_s": 0.65
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 150, "y": 980, "rot_deg": 30, "z": 1 },
+      "restored": { "x": 780, "y": 820, "rot_deg": 18, "z": 1 },
+      "tap": { "x": 50, "y": 880, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.55
+    }
+  ],
+  "preferred_order": ["napkin", "chair", "dinner_plate", "towel", "cutting_board", "jam_jar", "loaf", "pan", "cup", "banana"],
+  "replay_order": ["napkin", "chair", "dinner_plate", "towel", "cutting_board", "jam_jar", "loaf", "pan", "cup", "banana"],
+  "stars": { "two_max_misses": 2 }
+}

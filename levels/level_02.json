@@ -1,0 +1,68 @@
+{
+  "id": "kitchen_02_the_board",
+  "title": "The Board",
+  "story": "The cutting board slid off the counter. A bowl and a cup that had been on it smashed beside it, not on it. A spatula landed on the bowl shards, and an onion rolled clear.",
+  "pack": "kitchen",
+  "index": 2,
+  "design_resolution": [1080, 1920],
+  "background": "res://scenes/backgrounds/board_counter.tscn",
+  "props": [
+    { "id": "counter", "label": "Counter", "interactive": false, "pose": { "x": 540, "y": 700, "rot_deg": 0, "z": 0 } },
+    { "id": "canister", "label": "Canister", "interactive": false, "pose": { "x": 160, "y": 600, "rot_deg": 0, "z": 0 } }
+  ],
+  "pieces": [
+    {
+      "id": "spatula",
+      "name": "Spatula",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 590, "y": 1290, "rot_deg": 22, "z": 5 },
+      "restored": { "x": 280, "y": 640, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 480, "y": 1185, "w": 220, "h": 210 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "bowl",
+      "name": "Bowl",
+      "pinned_by": ["spatula"],
+      "requires": ["cutting_board"],
+      "wrecked": { "x": 590, "y": 1520, "rot_deg": -8, "z": 1 },
+      "restored": { "x": 470, "y": 640, "rot_deg": 0, "z": 3 },
+      "tap": { "x": 470, "y": 1410, "w": 240, "h": 220 },
+      "rewind_duration_s": 0.75
+    },
+    {
+      "id": "cup",
+      "name": "Cup",
+      "pinned_by": [],
+      "requires": ["cutting_board"],
+      "wrecked": { "x": 880, "y": 1400, "rot_deg": 76, "z": 2 },
+      "restored": { "x": 660, "y": 630, "rot_deg": 0, "z": 3 },
+      "tap": { "x": 770, "y": 1290, "w": 220, "h": 220 },
+      "rewind_duration_s": 0.65
+    },
+    {
+      "id": "cutting_board",
+      "name": "Cutting board",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 250, "y": 1360, "rot_deg": -10, "z": 1 },
+      "restored": { "x": 540, "y": 720, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 90, "y": 1240, "w": 320, "h": 240 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 180, "y": 1590, "rot_deg": 18, "z": 1 },
+      "restored": { "x": 880, "y": 650, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 70, "y": 1480, "w": 220, "h": 220 },
+      "rewind_duration_s": 0.55
+    }
+  ],
+  "preferred_order": ["spatula", "cutting_board", "bowl", "cup", "onion"],
+  "replay_order": ["spatula", "cutting_board", "bowl", "cup", "onion"],
+  "stars": { "two_max_misses": 2 }
+}
