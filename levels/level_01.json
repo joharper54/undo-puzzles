@@ -1,0 +1,59 @@
+{
+  "id": "kitchen_01_the_mug",
+  "title": "The Mug",
+  "story": "A yanked tea towel dragged a mug off the counter; the mug shattered; the towel landed on the shards; a lemon rolled clear of the mess.",
+  "pack": "kitchen",
+  "index": 1,
+  "design_resolution": [1080, 1920],
+  "background": "res://scenes/backgrounds/counter_closeup.tscn",
+  "props": [
+    { "id": "counter", "label": "Counter", "interactive": false, "pose": { "x": 540, "y": 700, "rot_deg": 0, "z": 0 } },
+    { "id": "fruit_bowl", "label": "Fruit bowl", "interactive": false, "pose": { "x": 200, "y": 640, "rot_deg": 0, "z": 0 } },
+    { "id": "kettle", "label": "Kettle", "interactive": false, "pose": { "x": 900, "y": 600, "rot_deg": 0, "z": 0 } }
+  ],
+  "pieces": [
+    {
+      "id": "book",
+      "name": "Cookbook",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 400, "y": 1280, "rot_deg": -18, "z": 3 },
+      "restored": { "x": 300, "y": 620, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 300, "y": 1180, "w": 240, "h": 200 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "towel",
+      "name": "Tea towel",
+      "pinned_by": ["book"],
+      "requires": [],
+      "wrecked": { "x": 430, "y": 1380, "rot_deg": 28, "z": 2 },
+      "restored": { "x": 820, "y": 520, "rot_deg": 90, "z": 1 },
+      "tap": { "x": 330, "y": 1300, "w": 240, "h": 200 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "mug",
+      "name": "Mug",
+      "pinned_by": ["towel"],
+      "requires": [],
+      "wrecked": { "x": 450, "y": 1500, "rot_deg": 15, "z": 1 },
+      "restored": { "x": 540, "y": 630, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 350, "y": 1420, "w": 240, "h": 200 },
+      "rewind_duration_s": 0.8
+    },
+    {
+      "id": "lemon",
+      "name": "Lemon",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 820, "y": 1520, "rot_deg": 40, "z": 1 },
+      "restored": { "x": 200, "y": 620, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 740, "y": 1440, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.55
+    }
+  ],
+  "preferred_order": ["book", "towel", "mug", "lemon"],
+  "replay_order": ["book", "towel", "mug", "lemon"],
+  "stars": { "two_max_misses": 2 }
+}

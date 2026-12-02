@@ -1,0 +1,97 @@
+{
+  "id": "kitchen_04_spice_run",
+  "title": "Spice Run",
+  "story": "A phone buzzed and nudged a wooden spoon, which started a line of three spice jars. The last jar knocked a mug onto a cookbook, and both ended in the sink with the mug on the book. A banana was already on the floor.",
+  "pack": "kitchen",
+  "index": 4,
+  "design_resolution": [1080, 1920],
+  "background": "res://scenes/backgrounds/sink_counter.tscn",
+  "props": [
+    { "id": "soap", "label": "Soap", "interactive": false, "pose": { "x": 90, "y": 500, "rot_deg": 0, "z": 1 } }
+  ],
+  "pieces": [
+    {
+      "id": "mug",
+      "name": "Mug",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 860, "y": 990, "rot_deg": 6, "z": 8 },
+      "restored": { "x": 980, "y": 640, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 760, "y": 890, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "cookbook",
+      "name": "Cookbook",
+      "pinned_by": ["mug"],
+      "requires": [],
+      "wrecked": { "x": 820, "y": 1100, "rot_deg": -8, "z": 7 },
+      "restored": { "x": 820, "y": 700, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 720, "y": 1000, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.75
+    },
+    {
+      "id": "jar_c",
+      "name": "Jar C",
+      "pinned_by": ["cookbook"],
+      "requires": [],
+      "wrecked": { "x": 700, "y": 1020, "rot_deg": 22, "z": 6 },
+      "restored": { "x": 680, "y": 610, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 600, "y": 920, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "jar_b",
+      "name": "Jar B",
+      "pinned_by": ["jar_c"],
+      "requires": [],
+      "wrecked": { "x": 540, "y": 890, "rot_deg": 16, "z": 5 },
+      "restored": { "x": 540, "y": 610, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 440, "y": 790, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "jar_a",
+      "name": "Jar A",
+      "pinned_by": ["jar_b"],
+      "requires": [],
+      "wrecked": { "x": 420, "y": 810, "rot_deg": 12, "z": 4 },
+      "restored": { "x": 400, "y": 610, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 320, "y": 710, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "spoon",
+      "name": "Spoon",
+      "pinned_by": ["jar_a"],
+      "requires": [],
+      "wrecked": { "x": 300, "y": 730, "rot_deg": 40, "z": 3 },
+      "restored": { "x": 270, "y": 650, "rot_deg": -20, "z": 2 },
+      "tap": { "x": 200, "y": 630, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.55
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "pinned_by": ["spoon"],
+      "requires": [],
+      "wrecked": { "x": 180, "y": 660, "rot_deg": -12, "z": 2 },
+      "restored": { "x": 140, "y": 680, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 80, "y": 560, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.65
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 200, "y": 1520, "rot_deg": 24, "z": 1 },
+      "restored": { "x": 980, "y": 820, "rot_deg": 20, "z": 1 },
+      "tap": { "x": 100, "y": 1420, "w": 200, "h": 200 },
+      "rewind_duration_s": 0.55
+    }
+  ],
+  "preferred_order": ["mug", "cookbook", "jar_c", "jar_b", "jar_a", "spoon", "phone", "banana"],
+  "replay_order": ["mug", "cookbook", "jar_c", "jar_b", "jar_a", "spoon", "phone", "banana"],
+  "stars": { "two_max_misses": 2 }
+}

@@ -1,0 +1,14 @@
+# Godot local cache
+.godot/
+
+# Export outputs and signing material
+*.apk
+*.aab
+*.keystore
+*.jks
+export.cfg
+android/
+build/
+
+# OS
+.DS_Store

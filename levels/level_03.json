@@ -1,0 +1,88 @@
+{
+  "id": "kitchen_03_the_cupboard",
+  "title": "The Cupboard",
+  "story": "A foil box sat on a stool that tipped in front of the cupboard. The doors banged open, a mixing bowl rolled onto the plate shelf, and two plates slid out with the smaller one on top. A dish brush and a mug fell clear.",
+  "pack": "kitchen",
+  "index": 3,
+  "design_resolution": [1080, 1920],
+  "background": "res://scenes/backgrounds/cupboard.tscn",
+  "props": [
+    { "id": "plant", "label": "Plant", "interactive": false, "pose": { "x": 140, "y": 400, "rot_deg": 0, "z": 1 } },
+    { "id": "counter", "label": "Counter", "interactive": false, "pose": { "x": 540, "y": 740, "rot_deg": 0, "z": 0 } }
+  ],
+  "pieces": [
+    {
+      "id": "foil_box",
+      "name": "Foil box",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 620, "y": 1080, "rot_deg": -8, "z": 6 },
+      "restored": { "x": 180, "y": 620, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 510, "y": 980, "w": 220, "h": 200 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "stool",
+      "name": "Stool",
+      "pinned_by": ["foil_box"],
+      "requires": [],
+      "wrecked": { "x": 500, "y": 1280, "rot_deg": 74, "z": 2 },
+      "restored": { "x": 160, "y": 1120, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 370, "y": 1160, "w": 260, "h": 240 },
+      "rewind_duration_s": 0.8
+    },
+    {
+      "id": "mixing_bowl",
+      "name": "Mixing bowl",
+      "pinned_by": [],
+      "requires": ["stool"],
+      "wrecked": { "x": 560, "y": 720, "rot_deg": 6, "z": 3 },
+      "restored": { "x": 880, "y": 660, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 440, "y": 610, "w": 240, "h": 220 },
+      "rewind_duration_s": 0.7
+    },
+    {
+      "id": "side_plate",
+      "name": "Side plate",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 250, "y": 1360, "rot_deg": 8, "z": 5 },
+      "restored": { "x": 400, "y": 640, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 140, "y": 1260, "w": 220, "h": 200 },
+      "rewind_duration_s": 0.6
+    },
+    {
+      "id": "dinner_plate",
+      "name": "Dinner plate",
+      "pinned_by": ["side_plate"],
+      "requires": ["stool", "mixing_bowl"],
+      "wrecked": { "x": 270, "y": 1560, "rot_deg": -6, "z": 1 },
+      "restored": { "x": 560, "y": 720, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 150, "y": 1450, "w": 240, "h": 220 },
+      "rewind_duration_s": 0.75
+    },
+    {
+      "id": "dish_brush",
+      "name": "Dish brush",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 860, "y": 1500, "rot_deg": 20, "z": 2 },
+      "restored": { "x": 980, "y": 1000, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 750, "y": 1390, "w": 220, "h": 220 },
+      "rewind_duration_s": 0.55
+    },
+    {
+      "id": "mug",
+      "name": "Mug",
+      "pinned_by": [],
+      "requires": [],
+      "wrecked": { "x": 900, "y": 1220, "rot_deg": -12, "z": 2 },
+      "restored": { "x": 980, "y": 640, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 790, "y": 1110, "w": 220, "h": 220 },
+      "rewind_duration_s": 0.65
+    }
+  ],
+  "preferred_order": ["foil_box", "stool", "mixing_bowl", "side_plate", "dinner_plate", "dish_brush", "mug"],
+  "replay_order": ["foil_box", "stool", "mixing_bowl", "side_plate", "dinner_plate", "dish_brush", "mug"],
+  "stars": { "two_max_misses": 2 }
+}
