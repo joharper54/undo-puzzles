@@ -8,7 +8,7 @@
   "background": "res://scenes/backgrounds/board_counter.tscn",
   "props": [
     { "id": "counter", "label": "Counter", "interactive": false, "pose": { "x": 540, "y": 700, "rot_deg": 0, "z": 0 } },
-    { "id": "canister", "label": "Canister", "interactive": false, "pose": { "x": 160, "y": 600, "rot_deg": 0, "z": 0 } }
+    { "id": "canister", "label": "Canister", "interactive": false, "pose": { "x": 150, "y": 620, "rot_deg": 0, "z": 1 } }
   ],
   "pieces": [
     {
@@ -16,9 +16,9 @@
       "name": "Spatula",
       "pinned_by": [],
       "requires": [],
-      "wrecked": { "x": 590, "y": 1290, "rot_deg": 22, "z": 5 },
-      "restored": { "x": 280, "y": 640, "rot_deg": 0, "z": 2 },
-      "tap": { "x": 480, "y": 1185, "w": 220, "h": 210 },
+      "wrecked": { "x": 650, "y": 1455, "rot_deg": 14, "z": 6 },
+      "restored": { "x": 250, "y": 650, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 530, "y": 1345, "w": 240, "h": 220 },
       "rewind_duration_s": 0.6
     },
     {
@@ -26,9 +26,9 @@
       "name": "Bowl",
       "pinned_by": ["spatula"],
       "requires": ["cutting_board"],
-      "wrecked": { "x": 590, "y": 1520, "rot_deg": -8, "z": 1 },
-      "restored": { "x": 470, "y": 640, "rot_deg": 0, "z": 3 },
-      "tap": { "x": 470, "y": 1410, "w": 240, "h": 220 },
+      "wrecked": { "x": 640, "y": 1565, "rot_deg": -6, "z": 1 },
+      "restored": { "x": 490, "y": 652, "rot_deg": 0, "z": 3 },
+      "tap": { "x": 510, "y": 1455, "w": 260, "h": 230 },
       "rewind_duration_s": 0.75
     },
     {
@@ -36,9 +36,9 @@
       "name": "Cup",
       "pinned_by": [],
       "requires": ["cutting_board"],
-      "wrecked": { "x": 880, "y": 1400, "rot_deg": 76, "z": 2 },
-      "restored": { "x": 660, "y": 630, "rot_deg": 0, "z": 3 },
-      "tap": { "x": 770, "y": 1290, "w": 220, "h": 220 },
+      "wrecked": { "x": 920, "y": 1380, "rot_deg": 78, "z": 2 },
+      "restored": { "x": 625, "y": 648, "rot_deg": 0, "z": 3 },
+      "tap": { "x": 800, "y": 1260, "w": 230, "h": 240 },
       "rewind_duration_s": 0.65
     },
     {
@@ -46,9 +46,9 @@
       "name": "Cutting board",
       "pinned_by": [],
       "requires": [],
-      "wrecked": { "x": 250, "y": 1360, "rot_deg": -10, "z": 1 },
-      "restored": { "x": 540, "y": 720, "rot_deg": 0, "z": 1 },
-      "tap": { "x": 90, "y": 1240, "w": 320, "h": 240 },
+      "wrecked": { "x": 230, "y": 1340, "rot_deg": -11, "z": 1 },
+      "restored": { "x": 540, "y": 710, "rot_deg": 0, "z": 1 },
+      "tap": { "x": 60, "y": 1200, "w": 340, "h": 260 },
       "rewind_duration_s": 0.7
     },
     {
@@ -56,9 +56,9 @@
       "name": "Onion",
       "pinned_by": [],
       "requires": [],
-      "wrecked": { "x": 180, "y": 1590, "rot_deg": 18, "z": 1 },
-      "restored": { "x": 880, "y": 650, "rot_deg": 0, "z": 2 },
-      "tap": { "x": 70, "y": 1480, "w": 220, "h": 220 },
+      "wrecked": { "x": 160, "y": 1620, "rot_deg": 16, "z": 1 },
+      "restored": { "x": 900, "y": 660, "rot_deg": 0, "z": 2 },
+      "tap": { "x": 50, "y": 1500, "w": 230, "h": 230 },
       "rewind_duration_s": 0.55
     }
   ],

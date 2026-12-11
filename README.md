@@ -1,6 +1,8 @@
 # Undo Puzzles
 
-A portrait graybox of a small puzzle: the kitchen is already a mess, and you tap pieces back in an order the pile allows. Wrong taps shake and explain themselves. Nothing is simulated with physics. Every motion is a tween.
+A portrait puzzle: the kitchen is already a mess, and you tap pieces back in an order the pile allows. Wrong taps shake and explain themselves. Nothing is simulated with physics. Every motion is a tween.
+
+The look is **Sunday Kitchen**: soft illustrated objects, warm plaster and sage, and light from the window on the left. Pieces, rooms, and UI are drawn in code. Credits are in `ASSETS.md`.
 
 Verified in Godot **4.7.2 stable**. Any current Godot 4.x stable should open the project. Export templates have to match the editor you export with.
 
@@ -79,16 +81,17 @@ Official steps: [Exporting for iOS](https://docs.godotengine.org/en/stable/tutor
 | `scenes/title.tscn` | Play, Level select, Quit |
 | `scenes/level_select.tscn` | All levels, plus reset progress |
 | `scenes/level_host.tscn` | Loads JSON, spawns the room, owns input, hints, and the win flow |
-| `scenes/piece.tscn` | Graybox piece. Tap rect, color, label, and tweens are built from the JSON. |
-| `scenes/prop.tscn` | Non-interactive prop |
+| `scenes/piece.tscn` | Illustrated piece. Tap rect and tweens come from the JSON. The drawing is in `scripts/kitchen_draw.gd`. |
+| `scenes/prop.tscn` | Non-interactive illustrated prop |
 | `scenes/hud.tscn` | Hint, Before (hold), Pause, reason line |
 | `scenes/pause_menu.tscn` | Resume, Restart, Level select |
 | `scenes/win_overlay.tscn` | Stars, Replay clip, Share, Next, Replay level |
-| `scenes/backgrounds/` | Flat kitchen rooms referenced by each level |
+| `scenes/backgrounds/` | Kitchen rooms. Each scene sets a style on `scripts/kitchen_background.gd`. |
+| `scripts/kitchen_draw.gd` | Original illustrations for every piece and prop |
 | `scripts/restore_rules.gd` | Legal-move rule, hit testing, star count, solvability |
 | `scripts/game_state.gd` | Level list, attempt counters, local clear flags |
 | `scripts/replay_director.gd` | Hold, forward collapse, hold, rewind |
-| `audio/` | Placeholder clink and rewind whoosh |
+| `audio/` | Original clink, whoosh, chime, win fanfare, and a looping music bed. See `ASSETS.md`. |
 | `export_presets.cfg` | Android debug preset. No secrets. |
 | `tests/validate_levels.gd` | Headless validation |
 

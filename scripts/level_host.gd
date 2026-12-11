@@ -12,6 +12,7 @@ const HudScene: PackedScene = preload("res://scenes/hud.tscn")
 const PauseScene: PackedScene = preload("res://scenes/pause_menu.tscn")
 const WinScene: PackedScene = preload("res://scenes/win_overlay.tscn")
 const ReplayScript: Script = preload("res://scripts/replay_director.gd")
+const SparkScript = preload("res://scripts/spark_burst.gd")
 
 const DESIGN := Vector2(1080, 1920)
 
@@ -24,6 +25,7 @@ var _reason_token := 0
 var _stars := 0
 var cinematics_finished := 0
 var _world: Node2D
+var _stage: Node2D
 var _backdrop: ColorRect
 var _hud: Control
 var _pause: Control
@@ -31,11 +33,23 @@ var _win: Control
 var _replay: Node
 var _whoosh: AudioStreamPlayer
 var _clink: AudioStreamPlayer
+var _chime: AudioStreamPlayer
+var _fanfare: AudioStreamPlayer
+var _fx: ColorRect
+var _fx_mat: ShaderMaterial
+var _fx_strength := 0.0
+var _fx_time := 0.0
+var _fx_tween: Tween
+var _flash: ColorRect
+var _badge: Label
+var _hud_tween: Tween
+var _shake_amp := 0.0
+var _shake_t := 0.0
 
 
 func _ready() -> void:
 	_backdrop = ColorRect.new()
-	_backdrop.color = Color("e6d3b3")
+	_backdrop.color = Color("f3e6d4")
 	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_backdrop.z_as_relative = false
 	_backdrop.z_index = -50
@@ -44,6 +58,14 @@ func _ready() -> void:
 	_world = Node2D.new()
 	_world.name = "World"
 	add_child(_world)
+	_stage = Node2D.new()
+	_stage.name = "Stage"
+	_world.add_child(_stage)
+
+	var fx_layer := CanvasLayer.new()
+	fx_layer.layer = 3
+	add_child(fx_layer)
+	_build_fx(fx_layer)
 
 	var ui_layer := CanvasLayer.new()
 	ui_layer.layer = 5
@@ -73,15 +95,12 @@ func _ready() -> void:
 	_replay = ReplayScript.new()
 	_replay.name = "ReplayDirector"
 	add_child(_replay)
+	_replay.phase_changed.connect(_on_replay_phase)
 
-	_whoosh = AudioStreamPlayer.new()
-	_whoosh.stream = load("res://audio/whoosh.wav")
-	_whoosh.volume_db = -8.0
-	add_child(_whoosh)
-	_clink = AudioStreamPlayer.new()
-	_clink.stream = load("res://audio/clink.wav")
-	_clink.volume_db = -4.0
-	add_child(_clink)
+	_whoosh = _player("res://audio/whoosh.wav", -8.0)
+	_clink = _player("res://audio/clink.wav", -3.0)
+	_chime = _player("res://audio/chime.wav", -5.0)
+	_fanfare = _player("res://audio/fanfare.wav", -4.0)
 
 	get_viewport().size_changed.connect(_fit)
 	_fit()
@@ -94,6 +113,13 @@ func start_level(level: Dictionary) -> void:
 	_reason_flashing = false
 	_stars = 0
 	cinematics_finished = 0
+	_shake_amp = 0.0
+	_stage.position = Vector2.ZERO
+	if _hud_tween and _hud_tween.is_valid():
+		_hud_tween.kill()
+	_hud.modulate.a = 1.0
+	_set_badge("")
+	_set_fx(0.0)
 	var state = _state()
 	if state:
 		state.begin_attempt()
@@ -110,16 +136,18 @@ func start_level(level: Dictionary) -> void:
 	var background_path := str(level.get("background", ""))
 	if ResourceLoader.exists(background_path):
 		var background = load(background_path).instantiate()
-		_world.add_child(background)
+		_stage.add_child(background)
 	for prop in level.get("props", []):
 		var node = PropScene.instantiate()
-		_world.add_child(node)
+		_stage.add_child(node)
 		node.setup(prop)
 	for piece_data in level.get("pieces", []):
 		var piece := PieceScene.instantiate() as UndoPiece
-		_world.add_child(piece)
+		_stage.add_child(piece)
 		piece.setup(piece_data)
 		piece.motion_finished.connect(_on_motion_finished)
+		piece.landed.connect(_on_piece_landed)
+		piece.impacted.connect(_on_piece_impact)
 		_pieces.append(piece)
 	_refresh_assistance()
 
@@ -170,6 +198,21 @@ func viewport_from_design(design: Vector2) -> Vector2:
 	return _world.get_global_transform() * design
 
 
+func _process(delta: float) -> void:
+	_fx_time += delta
+	if _fx_mat and _fx and _fx.visible:
+		_fx_mat.set_shader_parameter("time", _fx_time)
+	if _badge and _badge.visible:
+		_badge.modulate.a = 0.72 + 0.28 * sin(_fx_time * 22.0)
+	if _shake_amp > 0.01:
+		_shake_t += delta
+		_shake_amp = maxf(0.0, _shake_amp - delta * 3.4)
+		var mag := _shake_amp * _shake_amp * 18.0
+		_stage.position = Vector2(sin(_shake_t * 52.0), cos(_shake_t * 41.0) * 0.4) * mag
+	elif _stage.position != Vector2.ZERO:
+		_stage.position = Vector2.ZERO
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mouse := event as InputEventMouseButton
@@ -206,8 +249,7 @@ func _activate(piece_id: String) -> void:
 		return
 	var restored := _restored_map()
 	if Rules.is_legal(piece.data, restored):
-		if _whoosh.stream:
-			_whoosh.play()
+		_play(_whoosh, -8.0, randf_range(0.94, 1.08))
 		piece.play_rewind()
 		_refresh_assistance()
 		return
@@ -215,8 +257,9 @@ func _activate(piece_id: String) -> void:
 	if state:
 		state.wrong_taps += 1
 	piece.play_shake()
-	if _clink.stream:
-		_clink.play()
+	_play(_clink, -2.0, randf_range(0.92, 1.08))
+	_kick_shake(1.0)
+	Input.vibrate_handheld(28)
 	var reason := Rules.fail_reason(piece.data, _data_by_id(), restored)
 	_flash_reason(reason)
 
@@ -293,6 +336,8 @@ func _on_motion_finished() -> void:
 func _run_cinematic_then_win() -> void:
 	_hud.set_play_enabled(false)
 	_set_peek(false)
+	for piece in _pieces:
+		piece.celebrate = false
 	await _replay.play_cinematic(_piece_map(), _level.get("replay_order", []), _whoosh)
 	cinematics_finished += 1
 	_mode = "won"
@@ -308,15 +353,20 @@ func _present_win() -> void:
 	if state:
 		state.mark_cleared(str(_level.get("id", "")))
 	var misses: int = wrong + (1 if hinted else 0)
-	var detail := "No misses."
+	var detail := "Perfect rewind."
 	if misses == 1:
-		detail = "1 miss."
+		detail = "One miss."
 	elif misses > 1:
 		detail = "%d misses." % misses
 	var next := {}
 	if state:
 		next = state.next_after(int(_level.get("index", 0)))
 	var next_text := "Next" if not next.is_empty() else "Level select"
+	_play(_fanfare, -4.0, 1.0)
+	Input.vibrate_handheld(40)
+	_burst_at(Vector2(280, 980))
+	_burst_at(Vector2(540, 860))
+	_burst_at(Vector2(800, 1000))
 	_win.present(_stars, str(_level.get("title", "Restored")), detail, next_text)
 	win_presented.emit(_stars)
 
@@ -327,6 +377,8 @@ func _on_replay_clip() -> void:
 	_win.hide_panel()
 	_mode = "replay"
 	_hud.set_play_enabled(false)
+	for piece in _pieces:
+		piece.celebrate = false
 	await _replay.play_cinematic(_piece_map(), _level.get("replay_order", []), _whoosh)
 	_mode = "won"
 	_win.visible = true
@@ -341,6 +393,38 @@ func _on_next() -> void:
 		exit_to_select.emit()
 	else:
 		play_level.emit(next)
+
+
+func _on_piece_landed() -> void:
+	_play(_chime, -5.0, randf_range(0.97, 1.05))
+	if _mode != "play" or _all_restored():
+		return
+	_pulse_fx(0.5)
+
+
+func _on_piece_impact(heavy: bool) -> void:
+	_kick_shake(0.55 if heavy else 0.16)
+	if heavy:
+		_play(_clink, -10.0, randf_range(0.86, 1.05))
+
+
+func _on_replay_phase(phase: String) -> void:
+	match phase:
+		"hold":
+			_fade_hud(0.0)
+		"forward":
+			_set_fx(0.34)
+		"wreck":
+			_set_fx(0.14)
+			_flash_screen(Color("fff6ea"), 0.58)
+			_kick_shake(0.4)
+		"rewind":
+			_set_fx(0.9)
+			_set_badge("REWIND")
+			_flash_screen(Color("e9fff6"), 0.24)
+		"done":
+			_set_fx(0.0)
+			_set_badge("")
 
 
 func _refresh_assistance() -> void:
@@ -440,8 +524,8 @@ func _hit_entries() -> Array:
 
 
 func _clear_world() -> void:
-	for child in _world.get_children():
-		_world.remove_child(child)
+	for child in _stage.get_children():
+		_stage.remove_child(child)
 		child.queue_free()
 	_pieces.clear()
 
@@ -451,6 +535,9 @@ func _fit() -> void:
 	_backdrop.position = Vector2.ZERO
 	_backdrop.size = vp
 	_world.position = (vp - DESIGN) * 0.5
+	if _badge:
+		_badge.position = Vector2(0, _world.position.y + 148)
+		_badge.size = Vector2(vp.x, 88)
 
 
 func _mouse_event(position: Vector2) -> InputEventMouseButton:
@@ -459,3 +546,130 @@ func _mouse_event(position: Vector2) -> InputEventMouseButton:
 	event.pressed = true
 	event.position = position
 	return event
+
+
+func _player(path: String, volume: float) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.stream = load(path)
+	player.volume_db = volume
+	add_child(player)
+	return player
+
+
+func _play(player: AudioStreamPlayer, volume: float, pitch: float) -> void:
+	if player == null or player.stream == null:
+		return
+	player.volume_db = volume
+	player.pitch_scale = pitch
+	player.play()
+
+
+func _kick_shake(amount: float) -> void:
+	_shake_amp = maxf(_shake_amp, amount)
+	_shake_t = 0.0
+
+
+func _fade_hud(alpha: float) -> void:
+	if _hud_tween and _hud_tween.is_valid():
+		_hud_tween.kill()
+	_hud_tween = create_tween()
+	_hud_tween.tween_property(_hud, "modulate:a", alpha, 0.28)
+
+
+func _build_fx(layer: CanvasLayer) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var shader = load("res://shaders/rewind.gdshader")
+	_fx = ColorRect.new()
+	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fx.visible = false
+	if shader:
+		_fx_mat = ShaderMaterial.new()
+		_fx_mat.shader = shader
+		_fx_mat.set_shader_parameter("strength", 0.0)
+		_fx_mat.set_shader_parameter("time", 0.0)
+		_fx.material = _fx_mat
+	layer.add_child(_fx)
+
+	_flash = ColorRect.new()
+	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash.color = Color("fff6ea")
+	_flash.modulate.a = 0.0
+	_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_flash)
+
+	_badge = Label.new()
+	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_badge.add_theme_font_size_override("font_size", 64)
+	_badge.add_theme_color_override("font_color", Color("e9fff4"))
+	_badge.add_theme_color_override("font_outline_color", Color(0.08, 0.16, 0.12, 0.85))
+	_badge.add_theme_constant_override("outline_size", 14)
+	var font = load("res://fonts/Inter-Bold.ttf")
+	if font:
+		_badge.add_theme_font_override("font", font)
+	_badge.visible = false
+	layer.add_child(_badge)
+
+
+func _set_fx(amount: float) -> void:
+	if _fx == null or _fx_mat == null:
+		return
+	if _fx_tween and _fx_tween.is_valid():
+		_fx_tween.kill()
+	var from := _fx_strength
+	if amount > 0.02:
+		_fx.visible = true
+	_fx_tween = create_tween()
+	_fx_tween.tween_method(_apply_fx_strength, from, amount, 0.25)
+	if amount <= 0.02:
+		_fx_tween.finished.connect(func() -> void:
+			if _fx and _fx_strength <= 0.03:
+				_fx.visible = false
+		, CONNECT_ONE_SHOT)
+
+
+func _pulse_fx(amount: float) -> void:
+	if _fx_mat == null:
+		return
+	if _fx_tween and _fx_tween.is_valid():
+		_fx_tween.kill()
+	_fx.visible = true
+	_apply_fx_strength(amount)
+	_fx_tween = create_tween()
+	_fx_tween.tween_method(_apply_fx_strength, amount, 0.0, 0.4)
+	_fx_tween.finished.connect(func() -> void:
+		if _mode != "replay" and _fx and _fx_strength <= 0.03:
+			_fx.visible = false
+	, CONNECT_ONE_SHOT)
+
+
+func _apply_fx_strength(value: float) -> void:
+	_fx_strength = value
+	if _fx_mat:
+		_fx_mat.set_shader_parameter("strength", value)
+
+
+func _set_badge(text: String) -> void:
+	if _badge == null:
+		return
+	_badge.text = text
+	_badge.visible = text != ""
+
+
+func _flash_screen(color: Color, amount: float) -> void:
+	if _flash == null:
+		return
+	_flash.color = color
+	_flash.modulate.a = amount
+	var tw := create_tween()
+	tw.tween_property(_flash, "modulate:a", 0.0, 0.42)
+
+
+func _burst_at(at: Vector2) -> void:
+	var spark = SparkScript.new()
+	spark.warm = true
+	spark.position = at
+	_stage.add_child(spark)

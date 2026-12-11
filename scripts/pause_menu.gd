@@ -22,15 +22,19 @@ func _ready() -> void:
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center)
 
+	var card := UI.card(680)
+	center.add_child(card)
 	var panel := VBoxContainer.new()
-	panel.custom_minimum_size = Vector2(640, 0)
-	panel.add_theme_constant_override("separation", 18)
+	panel.add_theme_constant_override("separation", 16)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(panel)
+	card.add_child(panel)
 
-	var title := UI.label("Paused", 64, UI.CREAM)
+	var title := UI.label("Paused", 64, UI.INK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(title)
+	var note := UI.label("The kitchen will wait.", 24, UI.MUTED)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(note)
 
 	var resume := UI.button("Resume", true)
 	resume.pressed.connect(func() -> void: resume_pressed.emit())
