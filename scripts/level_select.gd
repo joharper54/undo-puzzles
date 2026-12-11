@@ -5,6 +5,15 @@ signal back_pressed
 
 const UI = preload("res://scripts/ui_factory.gd")
 const Margins = preload("res://scripts/safe_margins.gd")
+const ArtScript = preload("res://scripts/kitchen_art.gd")
+
+const ICONS := {
+	"kitchen_01_the_mug": {"kind": "mug", "box": Vector2(120, 140)},
+	"kitchen_02_the_board": {"kind": "board", "box": Vector2(200, 100)},
+	"kitchen_03_the_cupboard": {"kind": "plate", "box": Vector2(160, 80), "tint": Color("f4efe6")},
+	"kitchen_04_spice_run": {"kind": "jar", "box": Vector2(100, 140), "tint": Color("d24b3a")},
+	"kitchen_05_breakfast": {"kind": "loaf", "box": Vector2(160, 90)},
+}
 
 var _list: VBoxContainer
 
@@ -13,7 +22,7 @@ func _ready() -> void:
 	UI.fill(self)
 	var background := ColorRect.new()
 	UI.fill(background)
-	background.color = UI.PANEL_DEEP
+	background.color = Color("f4ece1")
 	add_child(background)
 
 	var margin := MarginContainer.new()
@@ -28,10 +37,10 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 16)
 	margin.add_child(column)
 
-	var title := UI.label("Kitchen", 64, UI.CREAM)
+	var title := UI.label("The Kitchen", 64, UI.INK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
-	var blurb := UI.label("All five levels are open. Cleared puzzles stay marked on this device.", 28, Color("e7dccb"))
+	var blurb := UI.label("Five mornings. All of them are open.", 26, UI.MUTED)
 	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(blurb)
 
@@ -66,13 +75,29 @@ func _rebuild() -> void:
 	for level in state.levels:
 		var index := int(level.get("index", 0))
 		var title := str(level.get("title", "Level"))
-		var cleared: bool = bool(state.is_cleared(str(level.get("id", ""))))
-		var text := "%d    %s" % [index, title]
+		var level_id := str(level.get("id", ""))
+		var cleared: bool = bool(state.is_cleared(level_id))
+		var text := "%d      %s" % [index, title]
 		if cleared:
-			text += "    Cleared"
+			text += "      Cleared"
 		var button := UI.button(text)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var style: StyleBoxFlat = button.get_theme_stylebox("normal")
+		if style:
+			style.content_margin_left = 150
+		for state_name in ["hover", "pressed", "focus"]:
+			var other: StyleBoxFlat = button.get_theme_stylebox(state_name)
+			if other:
+				other.content_margin_left = 150
 		button.pressed.connect(_choose_level.bind(level))
+		var spec: Dictionary = ICONS.get(level_id, {"kind": "lemon", "box": Vector2(100, 90)})
+		var art = ArtScript.new()
+		art.kind = str(spec["kind"])
+		art.box = spec["box"]
+		art.tint = spec.get("tint", Color.WHITE)
+		art.position = Vector2(78, 62)
+		art.scale = Vector2(0.55, 0.55)
+		button.add_child(art)
 		_list.add_child(button)
 
 

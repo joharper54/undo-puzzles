@@ -6,12 +6,28 @@ const HostScene = preload("res://scenes/level_host.tscn")
 
 var _layer: CanvasLayer
 var _screen: Node
+var _music: AudioStreamPlayer
 
 
 func _ready() -> void:
+	_start_music()
 	_layer = CanvasLayer.new()
 	add_child(_layer)
 	show_title()
+
+
+func _start_music() -> void:
+	var stream = load("res://audio/music.wav")
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_begin = 0
+		stream.loop_end = -1
+	_music = AudioStreamPlayer.new()
+	_music.stream = stream
+	_music.volume_db = -16.0
+	add_child(_music)
+	if stream:
+		_music.play()
 
 
 func show_title() -> void:
